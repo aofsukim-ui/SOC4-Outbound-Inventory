@@ -1,7 +1,7 @@
 
 // ใส่ Supabase Project URL และ Publishable key ใน 2 บรรทัดนี้
-const SUPABASE_URL="https://kftmttuddfsdzrqqqjhc.supabase.co";
-const SUPABASE_KEY="sb_publishable_DmuJ5h4Kx57qml5A3JgSQQ_60d-pDg7";
+const SUPABASE_URL = "https://dkwynoadstkmnuqjmlnt.supabase.co";
+const SUPABASE_KEY = "sb_publishable_DmuJ5h4Kx57qml5A3JgSQQ_60d-pDg7";
 const $=id=>document.getElementById(id);let db,items=[],history=[],loans=[];
 const titles={dash:"ภาพรวมคลัง OB",items:"รายการสินค้า",issue:"เบิกวัสดุ",borrow:"ยืม / คืนอุปกรณ์",receive:"รับสินค้าเข้า",history:"ประวัติรายการ"};
 function msg(t){$("toast").textContent=t;$("toast").style.display="block";setTimeout(()=>$("toast").style.display="none",2600)}
