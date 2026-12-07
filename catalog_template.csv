@@ -1,0 +1,60 @@
+﻿asset_code,name_en,name_th,item_type,unit,stock_qty,min_qty
+CS00010S0001,Stretch Film,ฟิล์มพันพาเลท,consumable,ชิ้น,0,0
+CS00353S0001,White Sack,กระสอบขาว,consumable,ชิ้น,0,0
+CS00349S0001,Green Sack,กระสอบเขียว,consumable,ชิ้น,0,0
+CS00001S0001,Sack Seal - Orange,พลาสติกล็อกปากถุงกระสอบ - สีส้ม,consumable,ชิ้น,0,0
+CS00028S0001,"Sticker Label 4x2""",สติ๊กเกอร์ขาว ขนาด 4x2'',consumable,ชิ้น,0,0
+CS00028S0002,"Sticker Label 4x3""",สติ๊กเกอร์ขาว ขนาด 4x3'',consumable,ชิ้น,0,0
+CS00028S0015,"Sticker Label 4x6""",สติ๊กเกอร์ขาว ขนาด 4x6'',consumable,ชิ้น,0,0
+CS00002S0002,Truck Seal,พลาสติกล็อกรถ,consumable,ชิ้น,0,0
+CS00128S0001,Straw rope,เชือกฟาง,consumable,ชิ้น,0,0
+CS00026S0001,Cable Tie,เคเบิ้ลไทร์,consumable,ชิ้น,0,0
+CS00032S0002,Fabric Glove,ถุงมือผ้า,consumable,ชิ้น,0,0
+CS00071S0008,Parcel Box Size XL,ขนาดกล่องกระดาษ XL,consumable,ชิ้น,0,0
+CS00071S0004,Parcel Box Size D,ขนาดกล่องกระดาษ D,consumable,ชิ้น,0,0
+CS00071S0003,Parcel Box Size C,ขนาดกล่องกระดาษ C,consumable,ชิ้น,0,0
+CS00071S0002,Parcel Box Size B,ขนาดกล่องกระดาษ B,consumable,ชิ้น,0,0
+CS00071S0001,Parcel Box Size AA,ขนาดกล่องกระดาษ AA,consumable,ชิ้น,0,0
+CS00038S0001,Paper A4,กระดาษ A4,consumable,ชิ้น,0,0
+OS00108S0001,Mega Phone,โทรโข่ง,returnable,ชิ้น,0,0
+OS00278S0002,Walkie Talkie,วิทยุสื่อสาร (ระบุชื่อผู้ครอบครอง),returnable,ชิ้น,0,0
+OS00259S0001,Industrial Fan,พัดลมอุตสาหกรรม,returnable,ชิ้น,0,0
+OS00482S0002,Wall industrial fan,พัดลมอุตสาหกรรม แบบติดผนัง,returnable,ชิ้น,0,0
+OS00126S0002,Trolley for laptop,รถเข็นแล็ปท็อป,returnable,ชิ้น,0,0
+OS00140S0002,Office Plug,รางปลั๊กไฟ,returnable,ชิ้น,0,0
+OS00120S0001,White Table,โต๊ะหน้าขาว ขนาด 1830x600x750 มม.,returnable,ชิ้น,0,0
+OS00111S0005,Plastic Chair,เก้าอี้พลาสติก - สีแดง,returnable,ชิ้น,0,0
+IT00009S0003,Printer Ink,หมึกผง Brother รุ่น TN-1000,consumable,ชิ้น,0,0
+OS00235S0001,Document Cabinet,ตู้เก็บเอกสาร,returnable,ชิ้น,0,0
+IT00023S0004,PDA,PDA Newland NLS-MT90,returnable,ชิ้น,0,0
+IT00061S0007,Barcode Scanner (Wired),เครื่องอ่านบาร์โค้ด (แบบมีสาย),returnable,ชิ้น,0,0
+IT00061S0006,Barcode Scanner (Wireless),เครื่องอ่านบาร์โค้ด (แบบไร้สาย),returnable,ชิ้น,0,0
+IT00025S0004,Barcode Printer,เครื่องปริ้นต์บาร์โค้ด TSC,returnable,ชิ้น,0,0
+OS00171S0002,Pallet Handjack,ที่ลากพาเลทแฮนแจ็ค,returnable,ชิ้น,0,0
+OS00050S0014,Digital Weight scale,เครื่องชั่งน้ำหนัก 30 กิโลกรัม,returnable,ชิ้น,0,0
+OS00448S0001,Safety Cutter,คัตเตอร์นิรภัย,returnable,ชิ้น,0,0
+OS00101S0001,Scissors,กรรไกร,returnable,ชิ้น,0,0
+OS00097S0003,Cutter Blade 9 mm.,ใบมีดคัตเตอร์ 9 มม.,consumable,ชิ้น,0,0
+CS00107S0002,Permanent Marker Blue,ปากกามาร์คเกอร์ 2 หัว น้ำเงิน,consumable,ชิ้น,0,0
+CS00104S0001,Pen Blue,ปากกาน้ำเงิน,consumable,ชิ้น,0,0
+OS00064S0001,Stapler HD-10D,เครื่องเย็บกระดาษเล็ก No.10,returnable,ชิ้น,0,0
+OS00064S0002,Paper sewing 10-1M (small),ลวดเย็บกระดาษ 10-1M (เล็ก),consumable,ชิ้น,0,0
+OS00252S0003,Alkaline Battery AA 1.5V.,ถ่านคาร์บอน AA,consumable,ชิ้น,0,0
+OS00589S0001,Dustpan,ที่ตักขยะ,returnable,ชิ้น,0,0
+OS00067S0006,Grass broom,ไม้กวาดดอกหญ้า,returnable,ชิ้น,0,0
+CS00032S0001,Surgical gloves,ถุงมือยาง (50 คู่/กล่อง),consumable,ชิ้น,0,0
+OS00046S0002,Rubbish bin Size S,ถังขยะ ขนาด S,returnable,ชิ้น,0,0
+IT00002S0002,Adapter for Dell Latitude 3400,สายชาร์จแล็ปท็อป Dell Latitude 3400,returnable,ชิ้น,0,0
+OS00289S0004,USB port,พอร์ต USB,returnable,ชิ้น,0,0
+OS00253S0002,Speaker,ลำโพง,returnable,ชิ้น,0,0
+CS00100S0002,Mosquito spray,สเปรย์กันยุง,consumable,ชิ้น,0,0
+OS00264S0001,Foggy Spray Bottle 600 ml,กระบอกฉีดน้ำ 600 มิลลิลิตร,returnable,ชิ้น,0,0
+OS00164S0001,Clipboard A4,คลิปบอร์ดพลาสติก A4,returnable,ชิ้น,0,0
+CS00011S0001,"OPP Tape Clear Colour 1""",เทปใส ขนาด 1 นิ้ว,consumable,ชิ้น,0,0
+OS00126S0001,Fiber wheelchair,รถเข็นไฟเบอร์,returnable,ชิ้น,0,0
+OS00050-1,Floor Squeegee 20 inch,ยางรีดน้ำ 20 นิ้ว (สำหรับยืมเท่านั้น),returnable,ชิ้น,0,0
+OS00302-1,Calculator,เครื่องคิดเลข,returnable,ชิ้น,0,0
+IT00092S0001,USB Adapter (Barcode Printer TSC DA210),สายชาร์จอะแดปเตอร์ USB (เครื่องพิมพ์บาร์โค้ด TSC DA210),returnable,ชิ้น,0,0
+CS00026S0003,Cable Tie - Orange,เคเบิ้ลไทร์ - สีส้ม,consumable,ชิ้น,0,0
+CS00028S0034,,สติ๊กเกอร์ขาว ขนาด 4x2 (แบบเหนียว),consumable,ชิ้น,0,0
+CS00028S0008,"Sticker Label 4x6""",สติ๊กเกอร์ขาว ขนาด 4x6'',consumable,ชิ้น,0,0
