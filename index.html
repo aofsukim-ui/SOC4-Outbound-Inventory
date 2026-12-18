@@ -1,11 +1,113 @@
-<!doctype html><html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SOC4 OB Inventory</title><link rel="stylesheet" href="styles.css"><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script></head><body>
-<div id="login" class="login"><form id="loginForm"><h1>SOC4 OB Inventory</h1><p>ระบบเบิกจ่ายวัสดุและยืมคืนอุปกรณ์แผนก OB</p><input id="email" type="email" placeholder="อีเมล" required><input id="password" type="password" placeholder="รหัสผ่าน" required><button>เข้าสู่ระบบ</button><button type="button" id="signup" class="alt">สมัครบัญชี</button><small id="msg"></small></form></div>
-<div id="app" class="hidden"><aside><h2>SOC4 <span>OB</span></h2><nav><button data-page="dash">ภาพรวม</button><button data-page="items">รายการสินค้า</button><button data-page="issue">เบิกตัดสต็อก</button><button data-page="borrow">ยืม / คืน</button><button data-page="receive">รับสินค้าเข้า</button><button data-page="history">ประวัติ</button></nav><button id="logout" class="alt">ออกจากระบบ</button></aside><main><header><div><h1 id="heading">ภาพรวมคลัง OB</h1><p>จัดการวัสดุและอุปกรณ์ภายในแผนก</p></div><button id="reload" class="alt">รีเฟรช</button></header>
-<section id="dash" class="page"><div class="stats"><article>รายการสินค้า<strong id="nItems">0</strong></article><article>ยอดคงเหลือ<strong id="nStock">0</strong></article><article>ใกล้หมด<strong id="nLow">0</strong></article><article>อุปกรณ์ค้างคืน<strong id="nLoan">0</strong></article></div><div class="panel"><h3>รายการใกล้หมด</h3><div id="low"></div></div><div class="panel"><h3>รายการล่าสุด</h3><div id="recent"></div></div></section>
-<section id="items" class="page hidden"><div class="panel"><div class="bar"><h3>รายการสินค้า</h3><button id="add">+ เพิ่มสินค้า</button></div><input id="search" placeholder="ค้นหา Asset Code / ชื่อสินค้า"><div id="itemRows"></div></div></section>
-<section id="issue" class="page hidden"><div class="panel narrow"><h3>เบิกวัสดุ (ตัดสต็อก)</h3><form id="issueForm"><label>สินค้า<select id="issueItem" required></select></label><label>จำนวน<input id="issueQty" type="number" min="1" value="1" required></label><label>ผู้เบิก<input id="issueStaff" required></label><label>หมายเหตุ<input id="issueNote"></label><button>ยืนยันการเบิก</button></form></div></section>
-<section id="borrow" class="page hidden"><div class="panel narrow"><h3>ยืมอุปกรณ์</h3><form id="borrowForm"><label>อุปกรณ์<select id="borrowItem" required></select></label><label>จำนวน<input id="borrowQty" type="number" min="1" value="1" required></label><label>ผู้ยืม<input id="borrowStaff" required></label><label>กำหนดคืน<input id="due" type="date"></label><label>หมายเหตุ<input id="borrowNote"></label><button>บันทึกการยืม</button></form></div><div class="panel"><h3>อุปกรณ์ค้างคืน</h3><div id="loans"></div></div></section>
-<section id="receive" class="page hidden"><div class="panel narrow"><h3>รับสินค้าเข้าคลัง</h3><form id="receiveForm"><label>สินค้า<select id="receiveItem" required></select></label><label>จำนวน<input id="receiveQty" type="number" min="1" value="1" required></label><label>ผู้รับเข้า<input id="receiveStaff" required></label><label>หมายเหตุ<input id="receiveNote"></label><button>บันทึกรับเข้า</button></form></div></section>
-<section id="history" class="page hidden"><div class="panel"><div class="bar"><h3>ประวัติการเบิกจ่าย</h3><button id="export" class="alt">ส่งออก CSV</button></div><div id="historyRows"></div></div></section>
-<footer>SOC4 OB Inventory</footer></main></div>
-<dialog id="itemDialog"><form id="itemForm"><h3>เพิ่ม / แก้ไขสินค้า</h3><input id="itemId" type="hidden"><label>Asset Code<input id="code"></label><label>ชื่อภาษาอังกฤษ<input id="en" required></label><label>ชื่อภาษาไทย<input id="th" required></label><label>รูปแบบ<select id="type"><option value="consumable">เบิกแล้วตัดสต็อก</option><option value="returnable">ยืมแล้วต้องคืน</option></select></label><label>หน่วย<input id="unit" value="ชิ้น" required></label><label>จำนวนตั้งต้น<input id="stock" type="number" min="0" value="0" required></label><label>แจ้งเตือนเมื่อเหลือ<input id="min" type="number" min="0" value="0" required></label><button>บันทึก</button><button type="button" id="close" class="alt">ปิด</button></form></dialog><div id="toast"></div><script src="app.js"></script></body></html>
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>SOC4 Outbound Management 2027</title>
+  <link rel="stylesheet" href="portal.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+  <section id="loginView" class="login-screen">
+    <form id="loginForm" class="login-card">
+      <div class="brand-mark">SOC4</div>
+      <p class="eyebrow">OUTBOUND OPERATIONS</p>
+      <h1>Management 2027</h1>
+      <p class="muted">เข้าสู่ระบบเพื่อจัดการข้อมูล Outbound</p>
+      <label>อีเมล<input id="email" type="email" autocomplete="username" required placeholder="name@company.com"></label>
+      <label>รหัสผ่าน<input id="password" type="password" autocomplete="current-password" required placeholder="รหัสผ่าน"></label>
+      <button class="primary full" type="submit">เข้าสู่ระบบ</button>
+      <p id="loginMessage" class="message"></p>
+    </form>
+  </section>
+
+  <div id="appView" class="app hidden">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark small">SOC4</div>
+        <div><strong>OUTBOUND</strong><small>MANAGEMENT 2027</small></div>
+      </div>
+      <div class="nav-label">WORKSPACE</div>
+      <nav id="mainNav">
+        <button class="nav-item active" data-page="home"><span>⌂</span> ภาพรวม</button>
+        <button class="nav-item" data-page="inventory"><span>▣</span> Outbound Inventory</button>
+        <button class="nav-item" data-page="timestamp"><span>◷</span> Timestamp OB 2027</button>
+        <button class="nav-item" data-page="workforce"><span>♙</span> SOCW FTE & OT & Shift</button>
+        <button class="nav-item" data-page="report"><span>▥</span> [SOCW] Dashboard Daily Report</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="user-chip"><span class="avatar">U</span><span id="userEmail">User</span></div>
+        <button id="logoutBtn" class="logout">ออกจากระบบ</button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div><p class="eyebrow">SOC4 / OUTBOUND</p><h1 id="pageTitle">ภาพรวมระบบ</h1></div>
+        <div class="top-actions"><span class="live-dot">SYSTEM ONLINE</span><button id="refreshBtn" class="secondary">รีเฟรช</button></div>
+      </header>
+
+      <section id="page-home" class="page">
+        <div class="welcome">
+          <div><p class="eyebrow light">OUTBOUND OPERATIONS CENTER</p><h2>จัดการงาน Outbound<br>ในระบบเดียว</h2><p>ศูนย์รวมข้อมูลคลังอุปกรณ์ เวลา กำลังคน และรายงานประจำวัน</p></div>
+          <div class="welcome-year">2027</div>
+        </div>
+        <div class="stats-grid">
+          <article class="stat-card"><span>Timestamp วันนี้</span><strong id="statTimestamp">—</strong><small>รายการบันทึกเวลา</small></article>
+          <article class="stat-card"><span>พนักงาน SOCW</span><strong id="statStaff">—</strong><small>รายชื่อที่เปิดใช้งาน</small></article>
+          <article class="stat-card"><span>OT วันนี้</span><strong id="statOT">—</strong><small>ชั่วโมง OT รวม</small></article>
+          <article class="stat-card"><span>Daily Report</span><strong id="statReports">—</strong><small>รายงานที่บันทึกวันนี้</small></article>
+        </div>
+        <div class="section-heading"><div><p class="eyebrow">QUICK ACCESS</p><h2>เมนูการทำงาน</h2></div></div>
+        <div class="module-grid">
+          <button class="module-card" data-open="inventory"><span class="module-icon blue">▣</span><b>Outbound Inventory</b><small>เบิกจ่าย ยืม-คืน และจัดการอุปกรณ์</small><i>เปิดระบบ →</i></button>
+          <button class="module-card" data-open="timestamp"><span class="module-icon cyan">◷</span><b>Timestamp OB 2027</b><small>บันทึกเวลาและติดตามกิจกรรม Outbound</small><i>เปิดระบบ →</i></button>
+          <button class="module-card" data-open="workforce"><span class="module-icon green">♙</span><b>SOCW FTE & OT & Shift</b><small>จัดการรายชื่อ กำลังคน OT และตารางกะ</small><i>เปิดระบบ →</i></button>
+          <button class="module-card" data-open="report"><span class="module-icon amber">▥</span><b>[SOCW] Dashboard Daily Report</b><small>สรุปผลการทำงานรายวัน</small><i>เปิดระบบ →</i></button>
+        </div>
+      </section>
+
+      <section id="page-inventory" class="page hidden">
+        <div class="notice">ระบบ Inventory เดิมจะทำงานจากไฟล์เดิมที่ย้ายมาไว้ในโฟลเดอร์ <code>inventory/</code> โดยไม่แก้ไขฐานข้อมูล <code>ob_*</code></div>
+        <div class="embedded-wrap"><iframe id="inventoryFrame" title="Outbound Inventory" src="inventory/index.html"></iframe></div>
+      </section>
+
+      <section id="page-timestamp" class="page hidden">
+        <div class="toolbar"><div><p class="eyebrow">TIME TRACKING</p><h2>Timestamp OB 2027</h2></div><button id="newTimestamp" class="primary">+ เพิ่ม Timestamp</button></div>
+        <div class="filters"><label>วันที่<input id="timestampDateFilter" type="date"></label><label>ค้นหา<input id="timestampSearch" placeholder="ค้นหาชื่อ / กิจกรรม / Hub"></label></div>
+        <div class="table-card"><div id="timestampTable" class="table-scroll">กำลังโหลดข้อมูล...</div></div>
+        <dialog id="timestampDialog"><form id="timestampForm" class="dialog-form">
+          <h3>บันทึก Timestamp</h3><input id="timestampId" type="hidden">
+          <div class="form-grid"><label>วันที่<input id="tsDate" type="date" required></label><label>เวลา<input id="tsTime" type="time" required></label>
+          <label>ประเภทกิจกรรม<select id="tsType"><option>Start OB</option><option>Loading</option><option>Depart</option><option>Arrive</option><option>Finish OB</option><option>Other</option></select></label>
+          <label>Hub / Zone<input id="tsHub" placeholder="เช่น SOCW"></label>
+          <label>รหัสพนักงาน<input id="tsStaffId"></label><label>ชื่อพนักงาน<input id="tsStaffName" required></label>
+          <label class="span-2">หมายเหตุ<input id="tsNote"></label></div>
+          <div class="dialog-actions"><button type="button" class="secondary" data-close="timestampDialog">ยกเลิก</button><button class="primary">บันทึก</button></div>
+        </form></dialog>
+      </section>
+
+      <section id="page-workforce" class="page hidden">
+        <div class="toolbar"><div><p class="eyebrow">WORKFORCE PLANNING</p><h2>SOCW FTE & OT & Shift</h2></div><button id="newStaff" class="primary">+ เพิ่มพนักงาน</button></div>
+        <div class="subtabs"><button class="tab active" data-tab="staffTab">พนักงาน / FTE</button><button class="tab" data-tab="shiftTab">ตาราง Shift & OT</button></div>
+        <div id="staffTab" class="tab-panel"><div class="filters"><label>ค้นหา<input id="staffSearch" placeholder="รหัส / ชื่อ / Sub"></label><label>แผนก<select id="staffDeptFilter"><option value="">ทั้งหมด</option><option>OBS</option><option>OBD</option></select></label></div><div class="table-card"><div id="staffTable" class="table-scroll">กำลังโหลดข้อมูล...</div></div></div>
+        <div id="shiftTab" class="tab-panel hidden"><div class="toolbar compact"><label>วันที่<input id="shiftDate" type="date"></label><button id="newShift" class="primary">+ เพิ่ม Shift / OT</button></div><div class="table-card"><div id="shiftTable" class="table-scroll">กำลังโหลดข้อมูล...</div></div></div>
+        <dialog id="staffDialog"><form id="staffForm" class="dialog-form"><h3>ข้อมูลพนักงาน SOCW</h3><input id="staffId" type="hidden"><div class="form-grid">
+          <label>Employee ID<input id="employeeId" required></label><label>ชื่อ-นามสกุล<input id="staffName" required></label><label>Sub<input id="staffSub"></label><label>แผนก<select id="staffDept"><option>OBS</option><option>OBD</option></select></label><label>ตำแหน่ง<input id="staffPosition"></label><label>FTE<input id="staffFte" type="number" min="0" step="0.01" value="1"></label><label>สถานะ<select id="staffActive"><option value="true">Active</option><option value="false">Inactive</option></select></label></div><div class="dialog-actions"><button type="button" class="secondary" data-close="staffDialog">ยกเลิก</button><button class="primary">บันทึก</button></div></form></dialog>
+        <dialog id="shiftDialog"><form id="shiftForm" class="dialog-form"><h3>บันทึก Shift & OT</h3><input id="shiftId" type="hidden"><div class="form-grid"><label>พนักงาน<select id="shiftStaff" required></select></label><label>วันที่<input id="shiftWorkDate" type="date" required></label><label>Shift<select id="shiftCode"><option>00:00</option><option>06:00</option><option>08:00</option><option>10:00</option><option>12:00</option><option>14:00</option><option>16:00</option><option>18:00</option><option>20:00</option><option>22:00</option><option>OFF</option><option>CL</option><option>SL</option><option>AL</option><option>PL</option></select></label><label>OT (ชั่วโมง)<input id="shiftOT" type="number" min="0" step="0.5" value="0"></label><label class="span-2">หมายเหตุ<input id="shiftNote"></label></div><div class="dialog-actions"><button type="button" class="secondary" data-close="shiftDialog">ยกเลิก</button><button class="primary">บันทึก</button></div></form></dialog>
+      </section>
+
+      <section id="page-report" class="page hidden">
+        <div class="toolbar"><div><p class="eyebrow">DAILY PERFORMANCE</p><h2>[SOCW] Dashboard Daily Report</h2></div><button id="newReport" class="primary">+ เพิ่มรายงาน</button></div>
+        <div class="filters"><label>วันที่รายงาน<input id="reportDateFilter" type="date"></label><button id="exportReport" class="secondary">ส่งออก CSV</button></div>
+        <div class="stats-grid report-stats"><article class="stat-card"><span>Outbound Total</span><strong id="rOutbound">0</strong></article><article class="stat-card"><span>On-time</span><strong id="rOntime">0</strong></article><article class="stat-card"><span>Late</span><strong id="rLate">0</strong></article><article class="stat-card"><span>On-time %</span><strong id="rPercent">0%</strong></article></div>
+        <div class="table-card"><div id="reportTable" class="table-scroll">กำลังโหลดข้อมูล...</div></div>
+        <dialog id="reportDialog"><form id="reportForm" class="dialog-form"><h3>เพิ่ม Daily Report</h3><input id="reportId" type="hidden"><div class="form-grid"><label>วันที่<input id="reportDate" type="date" required></label><label>Hub<input id="reportHub" value="SOCW"></label><label>Outbound Total<input id="reportOutbound" type="number" min="0" value="0"></label><label>On-time<input id="reportOntime" type="number" min="0" value="0"></label><label>Late<input id="reportLate" type="number" min="0" value="0"></label><label>หมายเหตุ<input id="reportRemarks"></label></div><div class="dialog-actions"><button type="button" class="secondary" data-close="reportDialog">ยกเลิก</button><button class="primary">บันทึก</button></div></form></dialog>
+      </section>
+      <footer>SOC4 Outbound Management 2027 · Internal Operations</footer>
+    </main>
+  </div>
+  <div id="toast" class="toast"></div>
+  <script src="portal.js"></script>
+</body>
+</html>
